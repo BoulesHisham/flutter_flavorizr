@@ -38,6 +38,7 @@ import 'package:mason_logger/mason_logger.dart';
 void execute(List<String> args) {
   final argParser = ArgParser()
     ..addFlag('force', abbr: 'f')
+    ..addFlag('yes', abbr: 'y')
     ..addMultiOption(
       'processors',
       abbr: 'p',
@@ -47,7 +48,8 @@ void execute(List<String> args) {
     ..addFlag('verbose', abbr: 'v');
 
   final results = argParser.parse(args);
-  final force = results['force'] as bool? ?? false;
+  final force = (results['force'] as bool? ?? false) ||
+      (results['yes'] as bool? ?? false);
   final argProcessors = results['processors'];
   final level = results['verbose'] == true ? Level.verbose : Level.info;
 
